@@ -68,7 +68,7 @@ Correções trazidas de uma dissertação concluída com o template:
 
 - **Obras do mesmo autor no mesmo ano:** a letra que as distingue (2026a, 2026b)
   agora sai também na lista de referências, e não só na citação.
-- **Epígrafe:** deixou de invadir a margem direita em 1,3 cm.
+- **Epígrafe e dedicatória:** deixaram de invadir a margem direita em 1,3 cm.
 - **Lista de siglas:** não gera mais uma página em branco quando a última página da
   lista fecha cheia.
 - **`latexmkrc`:** a lista de siglas também é gerada quando se compila com `-auxdir`.

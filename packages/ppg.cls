@@ -1187,7 +1187,8 @@
     \@ifundefined{@dedicatoria}{}{
       \begin{dedicatoria}
         \vspace*{\fill}
-        \hspace*{.5\textwidth}%
+        % \noindent pelo mesmo motivo da epigrafe (ver \insereepigrafe).
+        \noindent\hspace*{.5\textwidth}%
         \begin{minipage}{.5\textwidth}
           \raggedleft
           \textit{\@dedicatoria}
