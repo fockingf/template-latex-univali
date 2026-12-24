@@ -1406,6 +1406,7 @@
   }
 }
 
+\newif\ifppg@siglasnalista
 \newcommand{\inserelistadesiglas}
 {
   \@ifundefined{@incluilistadesiglas}{}{
@@ -1423,8 +1424,14 @@
     % logo abaixo do titulo: chamado depois dela, quando a ultima pagina da
     % lista fechava cheia, ele caia sozinho numa pagina nova e o
     % \cleardoublepage a expedia em branco.
-    \setglossarypreamble[\acronymtype]{\glsaddall[types={\acronymtype}]}%
+    % Se nenhuma sigla foi citada com \gls, o arquivo da lista vem vazio, o
+    % preambulo nao roda e a lista nunca se formaria. O \ifppg@siglasnalista
+    % percebe isso e cadastra tudo aqui; na passada seguinte a lista ja existe.
+    \global\ppg@siglasnalistafalse
+    \setglossarypreamble[\acronymtype]{%
+      \glsaddall[types={\acronymtype}]\global\ppg@siglasnalistatrue}%
     \ppg@printsiglas
+    \ifppg@siglasnalista\else\glsaddall[types={\acronymtype}]\fi
     \glstoctrue
     % O \glsresetall desmarca o "primeiro uso", senao a primeira mencao no
     % texto sairia sem expandir o nome completo.
