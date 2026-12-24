@@ -176,7 +176,13 @@
     % NBR 6023:2025 §3.3.1: ate 3 autores, lista todos; 4+ autores, primeiro
     % autor seguido de "et al." (opcao permitida pelo guia UNIVALI).
     maxbibnames=3,
-    minbibnames=1
+    minbibnames=1,
+    % NBR 10520:2023: duas obras do mesmo autor no mesmo ano se distinguem por
+    % letra (2026a, 2026b), e a letra tem de aparecer TAMBEM na lista de
+    % referencias. O biblatex-abnt imprime a letra na citacao por padrao, mas so
+    % a imprime na bibliografia com esta opcao. Sem ela, o leitor ve "2026a" no
+    % texto e nao acha "2026a" nas referencias.
+    extradate=true
 ]{biblatex}
 % NBR 6023:2025 + UNIVALI/Sibiun: referências alinhadas à esquerda, sem recuo
 \setlength{\bibhang}{0pt}
@@ -1232,7 +1238,10 @@
   \@ifundefined{@epigrafe}{}{
     \begin{epigrafe}
       \vspace*{\fill}
-      \hspace*{.5\textwidth}%
+      % \noindent e necessario: sem ele, o recuo de paragrafo (1,3 cm) soma-se a
+      % \hspace*{.5\textwidth} + minipage de .5\textwidth, que juntos ja ocupam
+      % 100% da largura do texto, e a epigrafe invade a margem direita.
+      \noindent\hspace*{.5\textwidth}%
       \begin{minipage}{.5\textwidth}
         \raggedleft
         \textit{\@epigrafe}
@@ -1407,13 +1416,17 @@
     % Obs.: o ambiente KeepFromToc, usado nas outras listas, nao contem o
     % glossaries — ele escapa pelo \@gls@toc.
     \glstocfalse
-    \ppg@printsiglas
-    \glstoctrue
     % Inclui na lista TODAS as siglas cadastradas, mesmo as que o autor
     % registrou apenas no preambulo e nunca citou com \gls — e o comportamento
-    % que o nomencl tinha. O \glsresetall em seguida desmarca o "primeiro uso",
-    % senao a primeira mencao no texto sairia sem expandir o nome completo.
-    \glsaddall[types={\acronymtype}]%
+    % que o nomencl tinha. O \glsaddall roda no PREAMBULO da propria lista,
+    % logo abaixo do titulo: chamado depois dela, quando a ultima pagina da
+    % lista fechava cheia, ele caia sozinho numa pagina nova e o
+    % \cleardoublepage a expedia em branco.
+    \setglossarypreamble[\acronymtype]{\glsaddall[types={\acronymtype}]}%
+    \ppg@printsiglas
+    \glstoctrue
+    % O \glsresetall desmarca o "primeiro uso", senao a primeira mencao no
+    % texto sairia sem expandir o nome completo.
     \glsresetall[\acronymtype]%
     \cleardoublepage
   }

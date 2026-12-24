@@ -19,7 +19,14 @@ $biber = 'biber %O %S';
 add_cus_dep('acn', 'acr', 0, 'run_makeglossaries');
 add_cus_dep('glo', 'gls', 0, 'run_makeglossaries');
 sub run_makeglossaries {
-    return system("makeglossaries \"$_[0]\"");
+    # Com -auxdir, o latexmk passa aqui o nome base JA COM a pasta (por exemplo
+    # "build/thesis"), e o makeglossaries falha com "Index style file thesis.ist
+    # not found", porque procura o .ist no diretorio corrente. A opcao -d resolve;
+    # sem -auxdir nao ha pasta no nome e o valor e ".", o comportamento de sempre.
+    my ($caminho) = @_;
+    my ($pasta, $base) = $caminho =~ m{^(.*)[/\\]([^/\\]+)$} ? ($1, $2)
+                                                            : ('.', $caminho);
+    return system("makeglossaries", "-d", $pasta, $base);
 }
 
 # Fallback para documentos que ainda usem o pacote nomencl DIRETAMENTE (a

@@ -41,3 +41,5 @@ Thumbs.db
 thesis.pdf
 *.loq
 *.mw
+# Artefato de erro do biber
+*.bcf-SAVE-ERROR
