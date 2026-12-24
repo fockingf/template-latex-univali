@@ -14,68 +14,23 @@ Baseado em [abnTeX2](https://www.abntex.net.br/). O texto vem preenchido com
 > trabalhos acadêmicos** (guia da Biblioteca/PPG), disponível em
 > <https://portal.univali.br/biblioteca/normas-e-procedimentos#orientacoes>.
 
-## O que mudou — leia se você já usava o template
-
-**O problema que havia:** a **lista de abreviaturas e siglas nunca saía no PDF**.
-Quem cadastrava siglas com `\nomenclature` via a lista simplesmente não existir —
-sem erro, sem aviso, sem página. O passo de compilação que gerava a lista estava
-documentado errado, e a falha era silenciosa.
-
-**Está corrigido, e as siglas ganharam link.** Agora a sigla no texto é clicável e
-leva à entrada dela na lista, em todas as menções; e a primeira menção expande
-sozinha para "Associação Brasileira de Normas Técnicas (ABNT)", como exige a
-NBR 14724:2024, 5.6 — sem depender de você lembrar da regra. A lista também passou
-a separar **Abreviaturas** (`[A]`) de **Siglas** (`[S]`) com subtítulos.
-
-### A regra das siglas, em três passos
+## A regra das siglas, em três passos
 
 1. **Declare a sigla uma vez** — no preâmbulo do `thesis.tex`
    (`\nomenclature[S]{ABNT}{Associação Brasileira de Normas Técnicas}`) ou na
    primeira menção, dentro do capítulo
    (`\sigla{IBGE}{Instituto Brasileiro de Geografia e Estatística}`).
 2. **No texto, escreva `\gls{ABNT}`** em vez de digitar a sigla. É o `\gls{}` que
-   gera o link e a expansão. **Esta é a única mudança de hábito.**
+   gera o link e a expansão.
 3. **Não digite a sigla como texto puro.** Aparece igual no PDF, mas perde o link
    e, se for a primeira menção, não expande.
 
 Não é preciso controlar qual menção é a primeira — o template resolve. Exemplo
 completo e comentado em `tex/fundamentacao-teorica.tex`.
 
-### Na compilação
-
-- **Local:** `latexmk thesis.tex` resolve tudo. À mão, o passo da lista é
-  `makeglossaries thesis` (veja "Compilação").
-- **Overleaf:** o projeto precisa ter o arquivo **`latexmkrc`** na raiz (vem deste
-  repositório), *Compiler* = **XeLaTeX** e, na primeira compilação depois de
-  atualizar, *Recompile* → **Clear cached files**.
-- **Sigla nova declarada com `\sigla` no meio do texto só entra na lista na segunda
-  compilação.** Se não apareceu de primeira, recompile.
-
-### O que NÃO mudou
-
-Nenhum trabalho em andamento precisa ser reescrito: `\nomenclature[A/S]{}{}`,
-`\sigla{}{}` e `\printnomenclature` continuam funcionando — só o mecanismo por
-baixo trocou. Quem não usar `\gls{}` mantém o texto como está, apenas sem os links.
-
-Duas notas menores: o **Glossário** (o do `\newword`, opcional e diferente da lista
-de siglas) passou para depois das Referências, onde a norma manda; e o rótulo da
-sigla virou chave interna, então use apenas letras, dígitos, ponto e hífen —
-evite `&`, `%`, `#`.
-
-### Dezembro de 2026
-
-Correções trazidas de uma dissertação concluída com o template:
-
-- **Obras do mesmo autor no mesmo ano:** a letra que as distingue (2026a, 2026b)
-  agora sai também na lista de referências, e não só na citação.
-- **Epígrafe e dedicatória:** deixaram de invadir a margem direita em 1,3 cm.
-- **Lista de siglas:** não gera mais uma página em branco quando a última página da
-  lista fecha cheia.
-- **`latexmkrc`:** a lista de siglas também é gerada quando se compila com `-auxdir`.
-- **Folha de aprovação do PPGCA:** novo modelo opcional, sem assinaturas, em
-  `tex/pre-textual/folha-aprovacao-ppgca.tex`.
-
-Para atualizar um trabalho em andamento, substitua `packages/ppg.cls` e `latexmkrc`.
+Sigla nova declarada com `\sigla` no meio do texto só entra na lista na **segunda
+compilação**. No rótulo da sigla, use apenas letras, dígitos, ponto e hífen — evite
+`&`, `%`, `#`.
 
 ## Baixar e usar no Overleaf (sem GitHub)
 
@@ -108,7 +63,8 @@ abreviaturas e siglas **desaparece do PDF sem erro nenhum** (veja "Compilação"
 **Para atualizar depois:** baixe o release mais novo, crie um projeto novo a partir dele
 e traga do projeto antigo o que é seu — `tex/`, `imagens/`, `referencias.bib` e os
 metadados do topo do `thesis.tex`. O que muda de uma versão para outra é o
-`packages/ppg.cls` e o `latexmkrc`.
+`packages/ppg.cls` e o `latexmkrc`. As mudanças de cada versão estão descritas em
+[Releases](https://github.com/fockingf/template-latex-univali/releases).
 
 ## Como começar
 
@@ -176,9 +132,7 @@ você não precisa de nenhum comando extra ao criar um capítulo — apenas
 
 ### Curso / instituição
 
-A pós-graduação em Computação Aplicada da UNIVALI já vem pré-configurada via
-`\curso{PPGC}`. Para **qualquer outro curso** (inclusive TCC/monografia), passe o
-nome completo e defina a área e a especialidade você mesmo:
+Informe o nome completo do curso e defina a área e a especialidade:
 
 ```latex
 \curso{Curso de Ciência da Computação -- UNIVALI}
@@ -190,14 +144,15 @@ Mantenha a instituição dentro do `\curso{}`: esse texto forma a **nota de
 natureza** da folha de rosto, e o Apêndice B do guia a exige ali ("...pela
 Universidade do Vale do Itajaí, Escola de ...").
 
-O cabeçalho no topo da **capa** acompanha o `\curso{}` automaticamente: com o
-PPGCA sai `UNIVERSIDADE DO VALE DO ITAJAÍ` mais o bloco do programa; com qualquer
-outro curso sai só `UNIVERSIDADE DO VALE DO ITAJAÍ`, que é o modelo do Apêndice A
-(a capa leva o nome da instituição — o curso é elemento da folha de rosto). Se
-quiser um cabeçalho diferente desse, por exemplo incluindo o Centro e o Curso,
-use `\capainstituicao{...}`: ele substitui o bloco inteiro e não converte a
-caixa, então digite em maiúsculas. A cidade da capa/folha de rosto é definida com
-`\local{...}`.
+No topo da **capa** sai `UNIVERSIDADE DO VALE DO ITAJAÍ`, que é o modelo do Apêndice A
+(a capa leva o nome da instituição — o curso é elemento da folha de rosto). Para um
+cabeçalho diferente, por exemplo com o Centro e o Curso, use `\capainstituicao{...}`:
+ele substitui o bloco inteiro e não converte a caixa, então digite em maiúsculas. A
+cidade da capa/folha de rosto é definida com `\local{...}`.
+
+> **Atalho:** `\curso{PPGC}` preenche curso, área e cabeçalho da capa para o mestrado em
+> Computação Aplicada. É o valor que vem no `thesis.tex` de exemplo e o que vale se o
+> `\curso{}` for omitido; **nos demais cursos, troque-o**.
 
 ## Compilação
 
@@ -366,8 +321,8 @@ O template vem com **todos os elementos habilitados, para demonstração**. No
 `thesis.tex`, ajuste ao seu trabalho:
 - `\incluifichacatalografica{...}` e `\incluifolhadeaprovacao{...}` — ficha
   catalográfica e folha de aprovação são da **versão final** (após a defesa);
-  **comente-as** na qualificação. No PPGCA, a secretaria adota um modelo de folha de
-  aprovação **sem assinaturas**: use `tex/pre-textual/folha-aprovacao-ppgca.tex`.
+  **comente-as** na qualificação. Se o seu programa dispensa as assinaturas na folha de
+  aprovação, use o modelo `tex/pre-textual/folha-aprovacao-ppgca.tex`.
 - `\incluilistade...` (figuras, tabelas, quadros, algoritmos, códigos, siglas) —
   mantenha apenas as listas cujos elementos você realmente usa (lista sem elemento
   sai vazia).
