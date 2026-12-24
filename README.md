@@ -62,6 +62,21 @@ de siglas) passou para depois das Referências, onde a norma manda; e o rótulo 
 sigla virou chave interna, então use apenas letras, dígitos, ponto e hífen —
 evite `&`, `%`, `#`.
 
+### Dezembro de 2026
+
+Correções trazidas de uma dissertação concluída com o template:
+
+- **Obras do mesmo autor no mesmo ano:** a letra que as distingue (2026a, 2026b)
+  agora sai também na lista de referências, e não só na citação.
+- **Epígrafe:** deixou de invadir a margem direita em 1,3 cm.
+- **Lista de siglas:** não gera mais uma página em branco quando a última página da
+  lista fecha cheia.
+- **`latexmkrc`:** a lista de siglas também é gerada quando se compila com `-auxdir`.
+- **Folha de aprovação do PPGCA:** novo modelo opcional, sem assinaturas, em
+  `tex/pre-textual/folha-aprovacao-ppgca.tex`.
+
+Para atualizar um trabalho em andamento, substitua `packages/ppg.cls` e `latexmkrc`.
+
 ## Baixar e usar no Overleaf (sem GitHub)
 
 Não é preciso ter conta no GitHub nem sincronizar nada: baixe o `.zip` pronto e suba
@@ -351,7 +366,8 @@ O template vem com **todos os elementos habilitados, para demonstração**. No
 `thesis.tex`, ajuste ao seu trabalho:
 - `\incluifichacatalografica{...}` e `\incluifolhadeaprovacao{...}` — ficha
   catalográfica e folha de aprovação são da **versão final** (após a defesa);
-  **comente-as** na qualificação.
+  **comente-as** na qualificação. No PPGCA, a secretaria adota um modelo de folha de
+  aprovação **sem assinaturas**: use `tex/pre-textual/folha-aprovacao-ppgca.tex`.
 - `\incluilistade...` (figuras, tabelas, quadros, algoritmos, códigos, siglas) —
   mantenha apenas as listas cujos elementos você realmente usa (lista sem elemento
   sai vazia).
